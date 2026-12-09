@@ -1,0 +1,44 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'marketplace/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="eco-admin-welcome">
+        <div>
+            <p class="eco-admin-eyebrow">ECOCYCLE OPERATIONS</p>
+            <h1>Welcome back, {{ user.first_name|default:user.username }}</h1>
+            <p>Track recycling pickups, second-hand listings, and buyer requests from one place.</p>
+        </div>
+        <a href="{% url 'admin:marketplace_purchaserequest_changelist' %}" class="eco-admin-primary">Review open orders →</a>
+    </section>
+
+    <section class="eco-admin-stats" aria-label="EcoCycle summary">
+        {% for stat in ecocycle_stats %}
+            <a class="eco-stat-card {{ stat.tone }}" href="{% url stat.url_name %}">
+                <span class="eco-stat-label">{{ stat.label }}</span>
+                <strong>{{ stat.value }}</strong>
+                <small>{{ stat.hint }}</small>
+            </a>
+        {% endfor %}
+    </section>
+
+    <section class="eco-admin-guidance">
+        <div>
+            <h2>Two ways EcoCycle works</h2>
+            <p><strong>Recycle:</strong> a user schedules a pickup; an approved recycler updates its progress.</p>
+            <p><strong>Reuse:</strong> a seller lists a reusable device; buyer and seller arrange handover in the order page.</p>
+        </div>
+        <div class="eco-admin-shortcuts">
+            <a href="{% url 'admin:marketplace_pickuprequest_changelist' %}">Manage pickups <span>→</span></a>
+            <a href="{% url 'admin:marketplace_ewastelisting_changelist' %}">Manage listings <span>→</span></a>
+            <a href="{% url 'admin:marketplace_purchaserequest_changelist' %}">Manage orders <span>→</span></a>
+            <a href="{% url 'admin:marketplace_recyclerprofile_changelist' %}">Review recyclers <span>→</span></a>
+        </div>
+    </section>
+
+    {{ block.super }}
+{% endblock %}

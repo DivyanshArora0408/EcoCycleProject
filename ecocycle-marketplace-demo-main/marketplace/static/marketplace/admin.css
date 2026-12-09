@@ -1,0 +1,81 @@
+:root,
+html[data-theme="light"],
+html[data-theme="dark"],
+html[data-theme="auto"] {
+    --primary: #286b3a;
+    --secondary: #194c2b;
+    --accent: #bce58e;
+    --primary-fg: #fff;
+    --body-fg: #243329;
+    --body-bg: #f4f7f1;
+    --body-quiet-color: #6a786c;
+    --body-medium-color: #4a594d;
+    --body-loud-color: #18251c;
+    --header-color: #fff;
+    --header-branding-color: #d3f2ad;
+    --header-bg: #194c2b;
+    --header-link-color: #fff;
+    --breadcrumbs-fg: #e1efdf;
+    --breadcrumbs-link-fg: #fff;
+    --breadcrumbs-bg: #286b3a;
+    --link-fg: #286b3a;
+    --link-hover-color: #153e24;
+    --link-selected-fg: #194c2b;
+    --hairline-color: #e3e9df;
+    --border-color: #d5dfd3;
+    --darkened-bg: #f0f4ed;
+    --selected-bg: #e5efdf;
+    --selected-row: #eff7e9;
+    --button-bg: #286b3a;
+    --button-hover-bg: #194c2b;
+    --default-button-bg: #194c2b;
+    --default-button-hover-bg: #286b3a;
+    color-scheme: light;
+}
+
+body { background: #f4f7f1; color: #243329; }
+#header { min-height: 64px; padding: 0 26px; background: #194c2b; color: #fff; }
+#site-name { display: flex; align-items: center; min-height: 64px; }
+#site-name a { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 22px; font-weight: 750; letter-spacing: -.4px; }
+#site-name .eco-mark { color: #d3f2ad; font-size: 27px; }
+#site-name .admin-label { margin-left: 3px; padding: 4px 8px; border: 1px solid #ffffff55; border-radius: 20px; color: #d3f2ad; font-size: 10px; letter-spacing: 1px; }
+#user-tools { padding: 10px 0; color: #e1efe4; }
+#user-tools a { color: #fff; }
+#content { padding: 28px 32px 45px; }
+#content h1 { color: #18251c; font-size: 28px; letter-spacing: -.7px; }
+.eco-admin-welcome { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 0 0 22px; padding: 27px 30px; border-radius: 18px; color: #fff; background: linear-gradient(115deg, #16472a, #2f7541); box-shadow: 0 8px 24px #194c2b18; }
+.eco-admin-welcome h1 { margin: 0; color: #fff !important; font-size: 28px !important; }
+.eco-admin-welcome p:last-child { margin: 8px 0 0; color: #e0efe1; font-size: 14px; }
+.eco-admin-eyebrow { margin: 0 0 8px; color: #c9eca7; font-size: 10px; font-weight: 750; letter-spacing: 1.7px; }
+.eco-admin-primary { flex: 0 0 auto; padding: 12px 17px; border-radius: 10px; color: #173a24 !important; background: #d0f0ad; font-weight: 750; }
+.eco-admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.eco-stat-card { display: grid; gap: 7px; padding: 18px; border: 1px solid #e1e8dd; border-radius: 14px; color: #243329 !important; background: #fff; box-shadow: 0 3px 14px #203b2309; }
+.eco-stat-card:hover { border-color: #9cbe8c; transform: translateY(-1px); }
+.eco-stat-label { color: #5d6b60; font-size: 12px; font-weight: 700; }
+.eco-stat-card strong { color: #1d5630; font-size: 31px; line-height: 1; }
+.eco-stat-card small { color: #788379; font-size: 11px; }
+.eco-stat-card.amber strong { color: #986a00; }
+.eco-stat-card.blue strong { color: #276b9d; }
+.eco-stat-card.purple strong { color: #72509b; }
+.eco-admin-guidance { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 22px; margin-bottom: 24px; padding: 22px 24px; border: 1px solid #dfe8da; border-radius: 16px; background: #edf5e8; }
+.eco-admin-guidance h2 { margin: 0 0 10px; color: #23462c; font-size: 18px; }
+.eco-admin-guidance p { margin: 8px 0; color: #506052; line-height: 1.55; }
+.eco-admin-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.eco-admin-shortcuts a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 12px; border: 1px solid #d8e5d2; border-radius: 9px; color: #286b3a !important; background: #fff; font-size: 12px; font-weight: 700; }
+.app-list { overflow: hidden; border: 1px solid #e1e8dd; border-radius: 15px; background: #fff; }
+.app-list .module { margin-bottom: 0; border: 0; box-shadow: none; }
+.app-list .module caption { border-radius: 0; background: #eaf3e5; }
+.app-list .module caption a { color: #23482c; }
+.module h2, .module caption, .inline-group h2 { background: #286b3a; }
+.module table th, .module table td { padding: 10px 13px; }
+.selector-chosen h2 { background: #286b3a; }
+@media (max-width: 1000px) { .eco-admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+    #content { padding: 18px 14px 32px; }
+    .eco-admin-welcome { display: block; padding: 22px; }
+    .eco-admin-primary { display: inline-flex; margin-top: 17px; }
+    .eco-admin-stats { gap: 9px; }
+    .eco-stat-card { padding: 13px; }
+    .eco-admin-guidance { grid-template-columns: 1fr; padding: 18px; }
+    .eco-admin-shortcuts { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Pickup | EcoCycle</title>
+    <link rel="stylesheet" href="{% static 'marketplace/style.css' %}">
+</head>
+<body class="app-page">
+    <header class="app-nav"><a class="logo" href="{% url 'dashboard' %}">♻ Eco<span>Cycle</span></a><nav><a href="{% url 'my_pickups' %}">My Pickups</a></nav><div class="nav-actions"><div class="nav-user">{{ request.user.first_name|default:request.user.username }}</div><form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button type="submit">Log out</button></form></div></header>
+    <div class="container">
+        <h1>Review Your Completed Pickup</h1>
+        <div class="pickup-card">
+            <p><strong>Category:</strong> {{ pickup.category }}</p>
+            <p><strong>Pickup date:</strong> {{ pickup.pickup_date }}</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit review</button>
+        </form>
+
+        <p><a href="{% url 'my_pickups' %}">Back to My Pickups</a></p>
+    </div>
+</body>
+</html>

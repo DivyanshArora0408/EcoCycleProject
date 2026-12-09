@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: ecocycle-marketplace-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: bash ./build.sh
+    startCommand: gunicorn config.wsgi:application --workers 2 --threads 2 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecocycle-marketplace-demo-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: 3.13.15
+      - key: MEDIA_ROOT
+        value: /tmp/ecocycle-marketplace-demo/media
+      - key: PRIVATE_UPLOAD_ROOT
+        value: /tmp/ecocycle-marketplace-demo/private_uploads
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: ecocycle-marketplace-demo-db
+    databaseName: ecocycle_marketplace_demo
+    user: ecocycle_marketplace_demo
+    region: singapore
+    plan: free
