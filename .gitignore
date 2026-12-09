@@ -1,0 +1,10 @@
+Scripts/
+Lib/
+asgiref/
+asgiref-*.dist-info/
+charset_normalizer/
+charset_normalizer-*.dist-info/
+pyvenv.cfg
+db.sqlite3
+__pycache__/
+.env
